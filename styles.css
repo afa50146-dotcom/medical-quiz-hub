@@ -1,0 +1,323 @@
+:root {
+  --bg: #edf2ef;
+  --surface: #ffffff;
+  --ink: #19343a;
+  --muted: #687a7d;
+  --line: #d7e1dd;
+  --physiology: #176b59;
+  --physiology-deep: #123f35;
+  --physiology-accent: #cf5739;
+  --biochemistry: #176b73;
+  --biochemistry-deep: #143d45;
+  --biochemistry-accent: #b94368;
+  --gold: #e8bc58;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgba(25, 52, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 52, 58, 0.035) 1px, transparent 1px),
+    var(--bg);
+  background-size: 32px 32px;
+}
+
+a {
+  color: inherit;
+}
+
+.shell {
+  display: flex;
+  width: min(100% - 36px, 1040px);
+  min-height: 100vh;
+  padding: 42px 0;
+  margin: 0 auto;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  margin-bottom: 30px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  color: var(--physiology-deep);
+  background: var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(128, 87, 13, 0.16);
+}
+
+.brand-mark svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.2;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--physiology-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+
+.intro {
+  max-width: 470px;
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.subject-card {
+  position: relative;
+  display: flex;
+  min-height: 310px;
+  padding: 28px;
+  overflow: hidden;
+  color: #f8fcfa;
+  text-decoration: none;
+  flex-direction: column;
+  background: var(--physiology-deep);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 22px 44px rgba(18, 53, 46, 0.13);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.subject-card.biochemistry {
+  background: var(--biochemistry-deep);
+}
+
+.subject-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  content: "";
+  background: var(--physiology-accent);
+}
+
+.subject-card.biochemistry::before {
+  background: var(--biochemistry-accent);
+}
+
+.subject-card:hover {
+  box-shadow: 0 28px 56px rgba(18, 53, 46, 0.2);
+  transform: translateY(-4px);
+}
+
+.subject-card:focus-visible {
+  outline: 4px solid rgba(232, 188, 88, 0.65);
+  outline-offset: 4px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.subject-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: var(--physiology-deep);
+  background: var(--gold);
+  border-radius: 8px;
+}
+
+.subject-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.2;
+}
+
+.letter {
+  color: rgba(245, 252, 249, 0.12);
+  font-family: Georgia, serif;
+  font-size: 74px;
+  font-weight: 700;
+  line-height: 0.86;
+}
+
+.subject-name {
+  margin: 28px 0 5px;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.subject-en {
+  margin: 0;
+  color: rgba(241, 251, 247, 0.58);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.subject-meta {
+  margin: 16px 0 0;
+  color: rgba(244, 252, 249, 0.75);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.card-bottom {
+  display: flex;
+  margin-top: auto;
+  padding-top: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag {
+  padding: 4px 9px;
+  color: rgba(247, 252, 250, 0.84);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+}
+
+.enter {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.enter svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 160ms ease;
+}
+
+.subject-card:hover .enter svg {
+  transform: translateX(3px);
+}
+
+.footer {
+  display: flex;
+  margin-top: 22px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 16px;
+}
+
+.footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer svg {
+  width: 15px;
+  height: 15px;
+  color: var(--physiology);
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 28px, 560px);
+    padding: 28px 0 24px;
+    justify-content: flex-start;
+  }
+
+  .header {
+    margin-bottom: 22px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .subject-card {
+    min-height: 264px;
+    padding: 23px 22px;
+  }
+
+  .subject-name {
+    margin-top: 21px;
+    font-size: 28px;
+  }
+
+  .letter {
+    font-size: 62px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
